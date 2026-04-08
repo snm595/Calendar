@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8fafc;
+  --color-surface-dark: #0f172a;
+  --color-surface-dark-alt: #1e293b;
+
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-text-dark-primary: #f1f5f9;
+  --color-text-dark-secondary: #cbd5e1;
+  --color-text-dark-muted: #64748b;
+
+  --color-weekend: #ef4444;
+  --color-weekend-light: #fef2f2;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Selection highlight animation */
+@keyframes selectionPulse {
+  0% { transform: scale(0.85); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rangeSlide {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+.date-select-animation {
+  animation: selectionPulse 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.range-animation {
+  animation: rangeSlide 0.25s ease-out forwards;
+}
+
+/* =============================================
+   REALISTIC WIRE-O SPIRAL BINDING (SVG-based)
+   ============================================= */
+
+.spiral-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 20;
+  padding: 6px 0 0;
+  background: linear-gradient(
+    to bottom,
+    #e8e8e8 0%,
+    #f0f0f0 40%,
+    transparent 100%
+  );
+}
+
+/* =============================================
+   NAIL AND LOOP ASSEMBLY
+   ============================================= */
+
+.nail-loop-assembly {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 85px; /* Slightly taller for the refined loop */
+  margin-bottom: -18px; /* Precise overlap with calendar card */
+}
+
+.wall-nail {
+  position: absolute;
+  top: -10px; /* Lift it so it sits inside the top of the loop */
+  left: 0;
+  width: 40px;
+  height: 40px;
+  z-index: 30; /* Nail on top of the wire loop */
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.nail-svg {
+  display: block;
+}
+
+.hanging-loop-container-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 85px;
+  z-index: 10; /* Behind calendar card */
+  pointer-events: none;
+  filter: drop-shadow(-3px 3px 3px rgba(0, 0, 0, 0.1));
+}
+
+.hanging-loop-container-front {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 85px;
+  z-index: 25; /* In front of card, but behind nail */
+  pointer-events: none;
+}
+
+.hanging-loop-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Deep Card Shadow - Multi-layered for realism */
+.calendar-card {
+  position: relative;
+  z-index: 20;
+  background: var(--color-surface);
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02),
+    0 30px 60px -20px rgba(0, 0, 0, 0.12),
+    -40px 20px 80px -40px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .calendar-card {
+  background: var(--color-surface-dark);
+  box-shadow: 
+    0 10px 20px -5px rgba(0, 0, 0, 0.6),
+    0 40px 80px -30px rgba(0, 0, 0, 0.8),
+    -50px 30px 100px -40px rgba(0, 0, 0, 0.9);
+}
+
+/* Base styles refinement */
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-color: #020617;
+}
+
+/* Animations */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.98) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-premium-in {
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom scrollbar refinement */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+/* Wall Nail refinement */
+.wall-nail {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* Note lines */
+.note-lines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 31px,
+    #e2e8f0 31px,
+    #e2e8f0 32px
+  );
+  background-position: 0 0;
+  background-size: 100% 32px;
+  background-repeat: repeat;
+}
+
+.dark .note-lines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent,
+    transparent 31px,
+    #374151 31px,
+    #374151 32px
+  );
+}
+
