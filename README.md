@@ -68,7 +68,6 @@ The output will be generated in the `dist` directory.
 
 - `src/components/Calendar.jsx`: Core calendar logic and grid.
 - `src/components/DateCell.jsx`: Individual date rendering with event indicators.
-- `src/components/SpiralBinding.jsx`: The photorealistic 3D spiral component.
 - `src/components/EventModal.jsx`: Modal for managing calendar events.
 - `src/components/Notes.jsx`: Interactive notes sidebar.
 - `src/index.css`: Global styles and design system tokens.
