@@ -2,7 +2,7 @@
 
 A high-fidelity, interactive React application that mimics the aesthetic and physical properties of a premium wall-hanging calendar. Featuring photorealistic 3D elements, smooth animations, and persistent event management.
 
-![Calendar Preview](src/assets/hero.png)
+![Calendar Preview](public/hero.png)
 
 ## ✨ Features
 
